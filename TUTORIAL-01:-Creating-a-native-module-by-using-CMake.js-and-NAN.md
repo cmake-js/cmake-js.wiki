@@ -31,6 +31,8 @@ Make an src directory and put there *.cc and *.h files from the [NAN addon examp
 
 ## CMakeLists.txt
 
-`CMakeLists.txt` file is the CMake project-file (like makefile or a VisualStudio sln). You should it put at least into your project's root folder, but there can be other `CMakeLists.txt` files in other project folders describing contents.
+`CMakeLists.txt` file is the CMake project-file (like makefile or a VisualStudio sln). We should put it at least into your project's root folder, but there can be other `CMakeLists.txt` files in other project folders describing contents of them.
 
-So how should this CMakeLists.txt file to look to compile our addon? C  
+So how should this CMakeLists.txt file to look to compile our addon? Since CMake.js do it's compilation process with only invoking CMake commands, we have the full CMake potential to develop your native addon module, anything is supported without restrictions. But because of this, we should tell to CMake in your project root's `CMakeLists.txt` file, that you are building a node addon. So the minimal `CMakeLists.txt` file that capable of build node addons is look like this:
+
+ 
