@@ -7,6 +7,7 @@ Fist we need an empty directory of course. Put a package.json in it, give the mo
 ```json
 {
   "name": "cmake-js-tut-01-module",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "description": "Native module calculating estimate of PI",
 }
 ``` 
