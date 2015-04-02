@@ -23,4 +23,14 @@ npm install nan --save
 npm install cmake-js --save
 ```
 
-**Note:** Because CMake.js is bundled to Node.js or io.js distributions global `cmake-js` command won't be available when consumer application/module installs our `cmake-js-tut-01-module`. So we have to add it our module as a dependency to make sure it will be available for compiling during installation.
+**Note:** *Because CMake.js isn't bundled to Node.js or io.js distributions like node-gyp, global `cmake-js` command won't be available when consumer application/module installs our `cmake-js-tut-01-module`. So we have to add it our module as a dependency to make sure it will be available for compiling during installation.*
+
+## The C++ source
+
+Make an src directory and put there *.cc and *.h files from the [NAN addon example module](https://github.com/rvagg/nan/tree/master/examples/async_pi_estimate). If we manage to compile those as a shared library with .node extension, then we're done, it will be requireable from JavaScript side. 
+
+## CMakeLists.txt
+
+`CMakeLists.txt` file is the CMake project-file (like makefile or a VisualStudio sln). You should it put at least into your project's root folder, but there can be other `CMakeLists.txt` files in other project folders describing contents.
+
+So how should this CMakeLists.txt file to look to compile our addon? C  
