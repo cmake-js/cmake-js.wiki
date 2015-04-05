@@ -124,7 +124,8 @@ the plugin compiles as a binary file with a .node extension to to `build/Release
 You can require it directly like:
 
 ```js
-var myModule = require('./build/Release/projectnamehere'); // projectnamehere.node plugin file without the extension
+// projectnamehere.node plugin file without the extension:
+var myModule = require('./build/Release/projectnamehere'); 
 ```
 
 But it is advised to use the [bindings](https://www.npmjs.com/package/bindings) module for this purpose. 
