@@ -111,7 +111,7 @@ you have to specify the executable that is reside in the local modules folder.
     "nan": "^1.7.0"
   },
   "scripts": {
-    "install": "./node_modules/.bin/cmake-js rebuild"
+    "install": "node ./node_modules/.bin/cmake-js rebuild"
   }
 }
 ```
@@ -151,13 +151,13 @@ It's done, you have made your first CMake.js based module. There is the code:
 git clone https://github.com/unbornchikken/cmake-js-tut-01-module.git
 ```
 
-You can install it for your application event it's not on the npm with:
+You can install it for your application even it's not on the npm with:
 
 ```
 npm install git+https://github.com/unbornchikken/cmake-js-tut-01-module.git
 ```
 
-I've already created an example application that uses out NAN example module, you can find it there:
+I've already created an example application that uses our NAN example module, you can find it there:
 
 ```
 git clone https://github.com/unbornchikken/cmake-js-tut-01-test.git
