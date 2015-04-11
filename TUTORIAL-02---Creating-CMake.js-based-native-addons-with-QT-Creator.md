@@ -42,3 +42,5 @@ Mark the printed command from after the -G... argument, and copy it to the clipb
 Then click to **Run CMake** button, then to **Finish** button.
 
 Congratulations, the project has been created and configured for building the debug version. (We'll add release configuration later.)
+
+* In progress. *
