@@ -48,6 +48,8 @@ But because of this, you should describe in your project root's `CMakeLists.txt`
 So the minimal `CMakeLists.txt` file that capable of build node addons is look like this:
 
 ```cmake
+cmake_minimum_required(VERSION 2.8)
+
 # Name of the project (will be the name of the plugin)
 project (addon)
 
