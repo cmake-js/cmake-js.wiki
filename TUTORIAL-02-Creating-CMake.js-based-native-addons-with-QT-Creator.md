@@ -21,7 +21,7 @@ cmake-js install
 
 ## Creating the project
 
-We're gonna create the [PI calculator addon from the first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01---Creating-a-native-module-by-using-CMake.js-and-NAN).
+We're gonna create the [PI calculator addon from the first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN).
 
 First step is to create a new project based on template of **Non-Qt Project/Plain C++ Project (CMake Build)**.
 
@@ -69,7 +69,7 @@ Congratulations, the project has been created and configured to build the debug 
 
 Make an src directory in you project's root folder and put there *.cc and *.h files from the [NAN addon example module](https://github.com/rvagg/nan/tree/master/examples/async_pi_estimate).
 
-Then replace contents of the CMakeLists.txt file with the following ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01---Creating-a-native-module-by-using-CMake.js-and-NAN)):
+Then replace contents of the CMakeLists.txt file with the following ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN)):
 
 ```cmake
 cmake_minimum_required(VERSION 2.8)
@@ -117,7 +117,7 @@ Choose **MainMenu / New File or Project / General / Text File**.
 
 ![](pictures/tutorial02/10 - New file.png)
 
-Enter `package.json` as its name, ensure **Path** is point to your project's root directory, then click to **Next**, **Finish**. Write the following into your `package.json` file ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01---Creating-a-native-module-by-using-CMake.js-and-NAN)):
+Enter `package.json` as its name, ensure **Path** is point to your project's root directory, then click to **Next**, **Finish**. Write the following into your `package.json` file ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN)):
 
 ```json
 {
@@ -149,7 +149,7 @@ npm install
 
 ### index.js
 
-Create a new text file called `index.js` into the project's root folder, and write the following into it ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01---Creating-a-native-module-by-using-CMake.js-and-NAN)):
+Create a new text file called `index.js` into the project's root folder, and write the following into it ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN)):
 
 ```javascript
 module.exports = require("bindings")("addon");
@@ -256,7 +256,7 @@ Then remove the first clean step.
 
 ![](pictures/tutorial02/16 - Clean Steps Done.png)
 
-So, when you do a clean operation in Qt Creator, the entire build folder gets removed. Let's tyry it by choosing **Main Menu / Build / Clean All**! This time Qt Creator will invoke cmake-js' clean command that removes all compiled module files for sure, not just that belongs to the actual build configuration.
+So, when you do a clean operation in Qt Creator, the entire build folder gets removed. Let's try it by choosing **Main Menu / Build / Clean All**! This time Qt Creator will invoke cmake-js' clean command that removes all compiled module files for sure, not just that belongs to the actual build configuration.
 
 ![](pictures/tutorial02/17 - Cleaned.png)
 
@@ -300,7 +300,7 @@ Now you can Run the project (CRTL+R, or green arrow button in the menu). Its res
 
 ### Debugging the native code
 
-It's easy as a goblin pie. Switch to Debug configuration, then do a **Clean All** operation.
+It's easy as goblin pie. Switch to Debug configuration, then do a **Clean All** operation.
 
 Open any of the source files, and put a breakpoint anywhere.
 
@@ -314,4 +314,4 @@ Then start debugging (F5), and you breakpoint gets hit, you can debug you native
 
 ## Using your addon
 
-Your module is completed. It can be pushed to github or released to the npm. Cunsumers can isntall it by using regular npm install command ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01---Creating-a-native-module-by-using-CMake.js-and-NAN)). They have to install CMake to get your module compiled first, but it's a minor PITA compared to Python 2.x dependency that node-gyp based modules require, isn't it?
+Your module is completed. It can be pushed to github or released to the npm. Cunsumers can isntall it by using regular npm install command ([see Tutorial 01 for details](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN)). They have to install CMake to get your module compiled first, but it's a minor PITA compared to Python 2.x dependency that node-gyp based modules require, isn't it?
