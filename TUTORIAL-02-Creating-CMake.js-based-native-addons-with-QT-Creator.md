@@ -250,7 +250,7 @@ Enter:
 
 - Command: `cmake-js`
 - Arguments: `clean`
-- Working directory: `%(sourceDir)`
+- Working directory: `%{sourceDir}`
 
 Then remove the first clean step.
 
@@ -259,6 +259,8 @@ Then remove the first clean step.
 So, when you do a clean operation in Qt Creator, the entire build folder gets removed. Let's try it by choosing **Main Menu / Build / Clean All**! This time Qt Creator will invoke cmake-js' clean command that removes all compiled module files for sure, not just that belongs to the actual build configuration.
 
 ![](pictures/tutorial02/17 - Cleaned.png)
+
+After modifying clean steps, by some reason, Qt Creator forgets CMake arguments, so please click to **Run CMake**, enter Arguments from result of `cmake-js print-configure --debug`, then click to **Run CMake** button, and to **Finish** (like you did in the [Creating the project](#creating-the-project) chapter).
 
 ### Adding Release build
 
@@ -284,15 +286,17 @@ Cool, you have a Release configuration. You can switch between Debug and Release
 
 ### Run configuration
 
-It's time to run the stuff. Got to **Projects** menu, choose your kit's **Run** configuration settings, then remove any existing Run configuration. Click to **Add / Custom Executable**.
+It's time to run the stuff. Got to **Projects** menu, choose your kit's **Run** configuration settings. Click to **Add / Custom Executable**.
 
 Enter:
 
 - Executable: `node`
 - Arguments: `tests/runAddon.js`
-- Working directory: `%(sourceDir)`
+- Working directory: `%{sourceDir}`
 
 ![](pictures/tutorial02/20 - Run config.png)
+
+Then you can remove the defult Run configuration.
 
 Now you can Run the project (CRTL+R, or green arrow button in the menu). Its result will be shown in the Application Output window.
 
