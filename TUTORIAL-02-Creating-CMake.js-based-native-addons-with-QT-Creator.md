@@ -260,7 +260,7 @@ So, when you do a clean operation in Qt Creator, the entire build folder gets re
 
 ![](pictures/tutorial02/17 - Cleaned.png)
 
-After modifying clean steps, by some reason, Qt Creator forgets CMake arguments, so please click to **Run CMake**, enter Arguments from result of `cmake-js print-configure --debug`, then click to **Run CMake** button, and to **Finish** (like you did in the [Creating the project](#creating-the-project) chapter).
+After modifying clean steps, by some reason, Qt Creator forgets CMake arguments, so please click to **Run CMake** int the **Projects** menu, enter Arguments from result of `cmake-js print-configure --debug`, then click to **Run CMake** button, and to **Finish** (like you did in the [Creating the project](#creating-the-project) chapter).
 
 ### Adding Release build
 
