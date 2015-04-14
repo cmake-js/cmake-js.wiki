@@ -89,7 +89,8 @@ file(GLOB SOURCE_FILES "src/*.cc" "src/*.h")
 # named after the project's name
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES})
 
-# This line will give our library file a .node extension without any "lib" prefix
+# This line will give our library file a .node extension 
+# without any "lib" prefix
 set_target_properties(${PROJECT_NAME} PROPERTIES PREFIX "" SUFFIX ".node")
 
 # Essential library files to link to a node addon,
