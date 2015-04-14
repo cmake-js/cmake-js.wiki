@@ -1,7 +1,7 @@
 ## About
 
 There are many tutorials about creating and debugging native node addons. They are about [creating some files by hand,
-edit them in your favorite text editor, build an addon from them by using commandline and node-gyp](http://www.benfarrell.com/2013/01/03/c-and-node-js-an-unholy-combination-but-oh-so-right/), and [fight against its bugs in gdb commandline (http://blogs.encamina.com/returnvalue/2014/07/09/enmarcha-debugging-node-js/). But come on, it's 21st Century, can't we use our favorite C++ IDE to do it?! This tutorial shows you how to use [QT Creator](http://doc.qt.io/qtcreator/)  (my favourite C++ IDE) for creating, building, testing and debugging native node addons. (There will be tutorials for CLion, KDevelop and Visual Studio in the future.)
+edit them in your favorite text editor, build an addon from them by using commandline and node-gyp](http://www.benfarrell.com/2013/01/03/c-and-node-js-an-unholy-combination-but-oh-so-right/), and [fight against its bugs in gdb commandline (http://blogs.encamina.com/returnvalue/2014/07/09/enmarcha-debugging-node-js/). But come on, it's 21st Century, can't we use our favorite C++ IDE to do it?! This tutorial shows you how to use [Qt Creator](http://doc.qt.io/qtcreator/)  (my favourite C++ IDE) for creating, building, testing and debugging native node addons. (There will be tutorials for CLion, KDevelop and Visual Studio in the future.)
 
 ![](pictures/tutorial02/01 - QT Creator.png)
 
