@@ -223,7 +223,7 @@ node tests/runAddon.js
 
 ![](pictures/tutorial02/14 - OK.png)
 
-It runs despite you hasn't built anything yet in Qt Creator, because if you remember, `npm install` did a full rebuild for the CMake project.
+It runs despite you haven't built anything yet in Qt Creator, because if you remember, `npm install` did a full rebuild for the CMake project.
 
 ## Creating Release configuration
 
