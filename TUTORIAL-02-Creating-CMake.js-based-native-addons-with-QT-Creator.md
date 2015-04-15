@@ -311,7 +311,7 @@ Open any of the source files, and put a breakpoint anywhere.
 
 ![](pictures/tutorial02/22 - BP.png)
 
-Then start debugging (F5), and you breakpoint gets hit, you can debug you native module like a boss.
+Then start debugging (F5), and you breakpoint gets hit, you can debug your native module like a boss.
 
 ![](pictures/tutorial02/23 - BP Hit.png)
 
