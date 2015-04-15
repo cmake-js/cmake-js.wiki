@@ -127,7 +127,7 @@ You can require it directly like:
 
 ```js
 // projectnamehere.node plugin file without the extension:
-var myModule = require('./build/Release/projectnamehere'); 
+var myModule = require("./build/Release/projectnamehere"); 
 ```
 
 But it is advised to use the [bindings](https://www.npmjs.com/package/bindings) module for this purpose. 
@@ -140,7 +140,7 @@ module.exports = require("bindings")("addon");
 So if a consumer installs your module, and requires it with:
 
 ```js
-var addon = require('cmake-js-tut-01-module');
+var addon = require("cmake-js-tut-01-module");
 ```
 
 he or she will have access the interface of your native module in addon variable.
