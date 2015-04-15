@@ -32,7 +32,7 @@ npm install cmake-js --save
 global `cmake-js` command won't be available when consumer application/module installs your `cmake-js-tut-01-module`. 
 So you have to add it as a dependency to make sure it will be available for compiling during installation.*
 
-## The C++ source
+## C++ source
 
 Make an src directory and put there *.cc and *.h files from the [NAN addon example module](https://github.com/rvagg/nan/tree/master/examples/async_pi_estimate). 
 If you manage to compile those as a shared library with .node extension, then you're done, it will be requireable from JavaScript side. 
