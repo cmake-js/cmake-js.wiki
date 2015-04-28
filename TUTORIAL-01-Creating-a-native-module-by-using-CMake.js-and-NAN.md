@@ -113,7 +113,7 @@ you have to specify the executable that is reside in the local modules folder.
     "nan": "^1.7.0"
   },
   "scripts": {
-    "install": "node ./node_modules/.bin/cmake-js rebuild"
+    "install": "node ./node_modules/cmake-js/bin/cmake-js rebuild"
   }
 }
 ```
