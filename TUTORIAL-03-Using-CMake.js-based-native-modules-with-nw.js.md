@@ -1,1 +1,1 @@
-Soon. Till see the instructions [there](https://github.com/unbornchikken/cmake-js#runtimes).
+Soon. Till see the instructions [there](https://github.com/unbornchikken/cmake-js#runtimes), and the sample app [there](https://github.com/unbornchikken/cmake-js-tut-03-nwjs-app).
