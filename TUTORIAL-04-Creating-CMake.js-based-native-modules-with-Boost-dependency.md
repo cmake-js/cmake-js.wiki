@@ -52,7 +52,7 @@ NAN_METHOD(Fibo) {
                 int third = first + second;
                 first = second;
                 second = third;
-                sink( third);
+                sink(third);
             }
         });
 
@@ -82,5 +82,79 @@ void InitAll(Handle<Object> exports) {
 
 NODE_MODULE(addon, InitAll)
 ```
+
+It's a very simple module, which has a fibo method returning the result of Fibonacci example from Boost.Corutine. To build this, we need Boost headers, compiled Boost.Corutine library which depends on Boost.Context, Boost.Thread, Boost.Chrono and Boost.System libraries.
+
+# NPM Modules
+
+To compile and use the above, you need the followind npm modules:
+
+```
+npm install nan --save
+npm install cmake-js --save
+npm install boost-lib --save
+npm install bindings --save
+```
+
+And for executing tests you need Mocha:
+
+```
+npm install mocha --save-dev
+```
+
+# CMakeLists.txt
+
+CMakeLists.txt is the project file like binding.gyp. Create it in the project's root folder, and enter the following content:
+
+```cmake
+cmake_minimum_required(VERSION 3.2)
+
+# Name of the project (will be the name of the plugin)
+project (addon)
+
+# Boost dependency
+# Include BoostLib module
+SET(CMAKE_MODULE_PATH  
+	${CMAKE_CURRENT_SOURCE_DIR}/node_modules/boost-lib/cmake)
+include(BoostLib)
+
+# C++11 required for actual Boost versions.
+if(UNIX)
+    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
+endif()
+
+# Locate/Download Boost (semver)
+require_boost_libs(">= 1.58.0" "coroutine")
+include_directories(${Boost_INCLUDE_DIRS})
+
+# Essential include files to build a node addon,
+# you should add this line in every CMake.js based project.
+include_directories(${CMAKE_JS_INC})
+
+# Declare the location of the source files
+file(GLOB SOURCE_FILES "src/*.cpp")
+
+# This line will tell CMake that we're building a shared library
+# from the above source files
+# named after the project's name
+add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES})
+
+# This line will give our library file a .node extension without any "lib" prefix
+set_target_properties(${PROJECT_NAME} PROPERTIES PREFIX "" SUFFIX ".node")
+
+# Essential library files to link to a node addon,
+# you should add this line in every CMake.js based project.
+# Define Boost dependencies there.
+target_link_libraries(${PROJECT_NAME} ${CMAKE_JS_LIB};${Boost_LIBRARIES})
+```
+
+Notable changes that you can see compared to the [first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN):
+
+- **minimum CMake version is 3.2**: to wrap Yam build system in a way that works with ninja, CMake 3.2+ needed
+- **boost-lib include**: Boost dependency manager is implemented as a CMake Module. It's actually installed by npm, so it's in node_modules folder. You have to include it to CMakeLists.txt file.
+- **C++11**: You need C++11 for supporting lambda expressions. In Visual Studio 2013 it's given, but for GNU compiler or clang, it should be switched on.
+- **require_boost_libs(...)**: this is the actual CMake function that locates/downloads the given Boost version. The first argument is the required version's semver specification like that you can use in package.json. In the second argument you can specify required Boost to be compiled libraries separated by semicolon. Leave blank if you need header only libraries.
+- **include Boost_INCLUDE_DIRS**: require_boost_libs assigns Boost include path to Boost_INCLUDE_DIRS variable, you have to register it as include path.
+- **link Boost_LIBRARIES**: require_boost_libs assigns Boost libraries to Boost_LIBRARIES variable, you have to link your target against them.
 
 To be continued, stay tuned ...
