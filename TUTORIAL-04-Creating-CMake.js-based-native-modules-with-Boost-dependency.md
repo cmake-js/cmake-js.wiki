@@ -6,11 +6,11 @@ Everyone knowns about [Boost](http://www.boost.org/). It's the base of almost al
 
 So, if you wanted to create a native node module with Boost dependency, then you had the only option that to write down somewhere in the readme that your module requires Boost 1.x, and that's it. Your module consumers had to install Boost 1.x, compile it, set some environment variables pointing to their installation, and hope for that works with your module. There is not a miracle that there is no Boost based native node module exists ... yet.
 
-The good news there is hope. With [CMake.js](https://www.npmjs.com/package/cmake-js) you can create native modules with Boost dependency. If your module consumer has the appropriate Boost version installed, then your module will use that. If not, then [boost-lib](https://github.com/unbornchikken/boost-lib) module downloads [Boost from Github](https://github.com/boostorg), compiles the required libraries (only the required ones), and your module will use that installation. Everything is automatic and as fast as possible. A typical Boost installation with one required library takes about 1.5 minutes, and that's required only once, any following module installations will use that version.
+The good news there is hope. With [CMake.js](https://www.npmjs.com/package/cmake-js) you can create native modules with Boost dependency. If your module consumer has the appropriate Boost version installed, then your module will use that. If not, then [boost-lib](https://github.com/unbornchikken/boost-lib) module downloads [Boost from Github](https://github.com/boostorg), compiles the required libraries (only the required ones), and your module will use that installation. Everything is automatic and as fast as possible. A typical Boost installation with one required library takes about ~1.5 minutes, and that's has to be done only once, any following module installations will use that installation.
 
 ## In this tutorial
 
-This tutorial shows you how to create a Node.js module which runs the Fibonacci example of the [Boost.Coroutine](http://www.boost.org/doc/libs/1_58_0/libs/coroutine/doc/html/index.html) module. It computes the first 8 Fibonacci number by using a generator lambda expression and returns the result as a string to Node.js. There's gonna be a Mocha based unit test that verifies the result.
+This tutorial shows you how to create a Node.js module which runs the Fibonacci example of the [Boost.Coroutine](http://www.boost.org/doc/libs/1_58_0/libs/coroutine/doc/html/index.html) module. It computes the first 10 Fibonacci number by using a generator lambda expression and returns the result as a string to Node.js. There's gonna be a Mocha based unit test that verifies the result.
 
 # First steps
 
@@ -151,10 +151,83 @@ target_link_libraries(${PROJECT_NAME} ${CMAKE_JS_LIB};${Boost_LIBRARIES})
 Notable changes that you can see compared to the [first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN):
 
 - **minimum CMake version is 3.2**: to wrap Yam build system in a way that works with ninja, CMake 3.2+ needed
-- **boost-lib include**: Boost dependency manager is implemented as a CMake Module. It's actually installed by npm, so it's in node_modules folder. You have to include it to CMakeLists.txt file.
+- **include(BoostLib) stuff**: Boost dependency manager is implemented as a CMake Module. It's actually installed by npm, so it's in node_modules folder. You have to include it to CMakeLists.txt file.
 - **C++11**: You need C++11 for supporting lambda expressions. In Visual Studio 2013 it's given, but for GNU compiler or clang, it should be switched on.
 - **require_boost_libs(...)**: this is the actual CMake function that locates/downloads the given Boost version. The first argument is the required version's semver specification like that you can use in package.json. In the second argument you can specify required Boost to be compiled libraries separated by semicolon. Leave blank if you need header only libraries.
 - **include Boost_INCLUDE_DIRS**: require_boost_libs assigns Boost include path to Boost_INCLUDE_DIRS variable, you have to register it as include path.
 - **link Boost_LIBRARIES**: require_boost_libs assigns Boost libraries to Boost_LIBRARIES variable, you have to link your target against them.
 
-To be continued, stay tuned ...
+# Finishing the package
+
+It's time to tell npm that your module is using CMake.js. Because CMake.js is not bundled with npm (yet?), you have to specify an install script that recompiles your module during install. And while your're here don't forget to add a test command. Soo add the following key to `package.json`:
+
+```json
+"scripts": {
+    "install": "node ./node_modules/cmake-js/bin/cmake-js rebuild",
+    "test": "node ./node_modules/mocha/bin/mocha tests"
+}
+```
+
+Cool. If you do an npm install now, then npm will install required modules, and after invokes CMake.js, which will setup Boost dependency, and compiles your addon binary (see the [first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN) for details). So, go to you module's root folder, and enter:
+
+```
+npm install
+```
+
+And pray. You'll see something like this:
+
+![](pictures/tutorial04/npminstall.png)
+
+It will took arounf 1.5 minutes to install on first time, because Boost has to be downloaded and its appropriate libraries has to be installed. But any following CMake.js based installation that requires the previously installed Boost version will use that instead of doing the install procedure over and over again. Actually the given Boost version will be installed into you home/.cmake-js directory.
+
+# Finishing the module
+
+You have an addon built (that's the addon.node file in the Release directory), let's make it accessible from outside. Place an index.js file into your module folder with the following content:
+
+```js
+module.exports = require("bindings")("addon");
+```
+
+And that's it. If your module gets installed then result of `require("cmake-js-tut-04-boost-module")` will be the compiled addon (see the [first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN) for details).
+
+# Adding the unit test
+
+Create a folder named `tests`. Place `testAddon.js` file into it with the following content:
+
+```js
+"use strict";
+/* global it,describe */
+var addon = require("..");
+var assert = require("assert");
+
+describe("Boost Based Addon", function() {
+    it("should return Fibonacci sequence", function() {
+        var result = addon.fibo();
+        assert.equal(result, "1 1 2 3 5 8 13 21 34 55");
+    });
+});
+```
+
+It's time to run it, enter:
+
+```
+npm test
+```
+
+The result should be:
+
+![](pictures/tutorial04/testresult.png)
+
+*Notice: if you're in Windows with io.js, then `npm test` command will fail. That's because of [issue #751](https://github.com/iojs/io.js/issues/751). We have to wait for [roadmap's issue #9](https://github.com/iojs/roadmap/issues/9) to happen. As a workaround, instead of `npm test` enter `iojs node_modules\mocha\bin\mocha tests`. That will do.*
+
+# Downloads
+
+The example module of this article is available on Github.
+
+```
+git clone https://github.com/unbornchikken/cmake-js-tut-04-boost-module
+```
+
+# Summary
+
+I have shown you that there is nothing is easier than use Boost in your native modules. It of course will increase compile time of your module, but for Boosts parts, that happens only once. This means if you use Boost, you don't have to develop and bundle in-house utility code in all of your modules that increase requred effort and compile time for each install. Just use that is already there and already an industry standard.
