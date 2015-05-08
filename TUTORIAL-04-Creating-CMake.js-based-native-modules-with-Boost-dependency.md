@@ -150,7 +150,7 @@ target_link_libraries(${PROJECT_NAME} ${CMAKE_JS_LIB};${Boost_LIBRARIES})
 
 Notable changes that you can see compared to the [first tutorial](https://github.com/unbornchikken/cmake-js/wiki/TUTORIAL-01-Creating-a-native-module-by-using-CMake.js-and-NAN):
 
-- **minimum CMake version is 3.2**: to wrap Yam build system in a way that works with ninja, CMake 3.2+ is needed ([ExternalProject_Add - BUILD_BYPRODUCT option](http://www.cmake.org/cmake/help/v3.2/module/ExternalProject.html))
+- **minimum CMake version is 3.2**: to wrap Jam build system in a way that works with ninja, CMake 3.2+ is needed ([ExternalProject_Add - BUILD_BYPRODUCT option](http://www.cmake.org/cmake/help/v3.2/module/ExternalProject.html))
 - **include(BoostLib) stuff**: Boost dependency manager is implemented as a CMake Module. It's actually installed by npm, so it's in node_modules folder. You have to include it to CMakeLists.txt file.
 - **C++11**: You need C++11 for supporting lambda expressions. In Visual Studio 2013 it's given, but for GNU compiler or clang, it should be switched on.
 - **require_boost_libs(...)**: this is the actual CMake function that locates/downloads the given Boost version. The first argument is the required version's semver specification like that you can use in package.json. In the second argument you can specify required Boost's to-be-compiled libraries separated by semicolon. Leave blank if you need header only libraries.
