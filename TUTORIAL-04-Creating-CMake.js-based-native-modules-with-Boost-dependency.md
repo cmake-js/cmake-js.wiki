@@ -2,7 +2,7 @@
 
 ## Boost vs Node
 
-Everyone knowns about [Boost](http://www.boost.org/). It's the base of almost all C++ projects out there. But using it in native node addons was not so easy (until now). It's a huge download that can be accessible by navigating through the infamous [Sourceforge Crapware Screen](http://sourceforge.net/projects/boost/files/boost/1.58.0/). After downloading, you will get the source files, bundled with [Jam based build system](http://www.perforce.com/resources/documentation/jam) that is impossible to integrate with node-gyp.
+Everyone knowns about [Boost](http://www.boost.org/). It's the base of almost all C++ projects out there. But using it in native node addons was not so easy (until now). It's a huge download that can be accessible by navigating through the infamous [Sourceforge Crapware Screens](http://sourceforge.net/projects/boost/files/boost/1.58.0/). After downloading, you will get the source files, bundled with [Jam based build system](http://www.perforce.com/resources/documentation/jam) that is impossible to integrate with node-gyp.
 
 So, if you wanted to create a native node module with Boost dependency, then you had the only option that to write down somewhere in the readme that your module requires Boost 1.x, and that's it. Your module consumers had to install Boost 1.x, compile it, set some environment variables pointing to their installation, and hope for that works with your module. There is not a miracle that there is no Boost based native node module exists ... yet.
 
