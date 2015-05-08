@@ -153,7 +153,7 @@ Notable changes that you can see compared to the [first tutorial](https://github
 - **minimum CMake version is 3.2**: to wrap Jam build system in a way that works with ninja, CMake 3.2+ is needed ([ExternalProject_Add - BUILD_BYPRODUCT option](http://www.cmake.org/cmake/help/v3.2/module/ExternalProject.html))
 - **include(BoostLib) stuff**: Boost dependency manager is implemented as a CMake Module. It's actually installed by npm, so it's in node_modules folder. You have to include it to CMakeLists.txt file.
 - **C++11**: You need C++11 for supporting lambda expressions. In Visual Studio 2013 it's given, but for GNU compiler or clang, it should be switched on.
-- **require_boost_libs(...)**: this is the actual CMake function that locates/downloads the given Boost version. The first argument is the required version's semver specification like that you can use in package.json. In the second argument you can specify required Boost's to-be-compiled libraries separated by semicolon. Leave blank if you need header only libraries.
+- **require_boost_libs(...)**: this is the actual CMake function that locates/downloads the given Boost version. The first argument is the required version's semver specification like that you can use in package.json. In the second argument you can specify required Boost's to-be-compiled libraries separated by semicolon. Enter `""` if you need header only libraries.
 - **include Boost_INCLUDE_DIRS**: require_boost_libs assigns Boost include path to Boost_INCLUDE_DIRS variable, you have to register it as include path.
 - **link Boost_LIBRARIES**: require_boost_libs assigns Boost libraries to Boost_LIBRARIES variable, you have to link your target against them.
 
