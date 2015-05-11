@@ -178,7 +178,7 @@ And pray. You'll see something like this:
 
 ![](pictures/tutorial04/npminstall.png)
 
-It will took arounf 1.5 minutes to install on first time, because Boost has to be downloaded and its appropriate libraries has to be installed. But any following CMake.js based installation that requires the previously installed Boost version will use that instead of doing the install procedure over and over again. Actually the given Boost version will be installed into you home/.cmake-js directory.
+It will took around 1.5 minutes to install on first time, because Boost has to be downloaded and its appropriate libraries has to be installed. But any following CMake.js based installation that requires the previously installed Boost version will use that instead of doing the install procedure over and over again. Actually the given Boost version will be installed into you home/.cmake-js directory.
 
 # Finishing the module
 
