@@ -1,6 +1,6 @@
 # About
 
-If you're in making an [nw.js](http://nwjs.io/) application, then you know about its building process which involves [nw-gyp](https://github.com/nwjs/nw.js/wiki/Build-native-modules-with-nw-gyp). This is an ugly hack, ain't it?
+If you're in making an [nw.js](http://nwjs.io/) application, then you know about its building process which involves [nw-gyp](https://github.com/nwjs/nw.js/wiki/Build-native-modules-with-nw-gyp). Well that's an ugly hack, isn't it?
 
 The good news is if you create your native module based on [CMake.js](https://github.com/unbornchikken/cmake-js) then your module will be compatible with nw.js out-of-the-box.
 
