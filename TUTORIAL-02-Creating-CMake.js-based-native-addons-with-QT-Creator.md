@@ -131,7 +131,7 @@ Enter `package.json` as its name, ensure **Path** is point to your project's roo
     "nan": "^1.7.0"
   },
   "scripts": {
-    "install": "node ./node_modules/cmake-js/bin/cmake-js rebuild"
+    "install": "cmake-js rebuild"
   }
 }
 ```

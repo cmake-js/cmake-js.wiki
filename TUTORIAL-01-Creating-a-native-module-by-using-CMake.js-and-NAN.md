@@ -99,9 +99,7 @@ and goes to `build/Debug` directory when compiling a debug build (with `--debug`
 
 The last thing that you have to set up is that `cmake-js rebuild` command have to be invoked once your module gets installed,
 into the consumer application or module `node_modules` folder.
-It is doable by configuring an install script in the `package.json` file. 
-Since `cmake-js` might be not available as a global command for the consumer of our module, 
-you have to specify the executable that is reside in the local modules folder.
+It is doable by configuring an install script in the `package.json` file.
 
 ```json
 {
@@ -113,7 +111,7 @@ you have to specify the executable that is reside in the local modules folder.
     "nan": "^1.7.0"
   },
   "scripts": {
-    "install": "node ./node_modules/cmake-js/bin/cmake-js rebuild"
+    "install": "cmake-js rebuild"
   }
 }
 ```

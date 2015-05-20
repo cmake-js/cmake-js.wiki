@@ -163,8 +163,8 @@ It's time to tell npm that your module is using CMake.js. Because CMake.js is no
 
 ```json
 "scripts": {
-    "install": "node ./node_modules/cmake-js/bin/cmake-js rebuild",
-    "test": "node ./node_modules/mocha/bin/mocha tests"
+    "install": "cmake-js rebuild",
+    "test": "mocha tests"
 }
 ```
 
