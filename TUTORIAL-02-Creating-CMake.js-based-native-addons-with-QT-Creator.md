@@ -57,6 +57,8 @@ Since QT Creator will tell for CMake where is your project reside and what gener
 -DCMAKE_LIBRARY_OUTPUT_DIRECTORY="/home/gabor/sandbox/qt-creator-node-addon/build/Debug" -DCMAKE_BUILD_TYPE="Debug" -DCMAKE_JS_INC="/home/gabor/.cmake-js/iojs-x64/v1.6.4/src;/home/gabor/.cmake-js/iojs-x64/v1.6.4/deps/v8/include;/home/gabor/.cmake-js/iojs-x64/v1.6.4/deps/uv/include" -DCMAKE_C_COMPILER="clang" -DCMAKE_CXX_COMPILER="clang++"
 ```
 
+*Notice:* **On Windows** *you have to replace "DCMAKE_LIBRARY_OUTPUT_DIRECTORY" with "DCMAKE_RUNTIME_OUTPUT_DIRECTORY" because Qt Creator is using a Make generator instead of Viusal Studio.*
+
 Then click to **Run CMake** button, then to **Finish** button.
 
 ![](pictures/tutorial02/06 - CMake Ran.png)
