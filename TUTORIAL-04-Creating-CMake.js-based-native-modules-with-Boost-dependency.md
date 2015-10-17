@@ -39,8 +39,6 @@ using v8::Object;
 using v8::String;
 
 NAN_METHOD(Fibo) {
-    NanScope();
-
     // Lambda from the Fibonacci example:
     boost::coroutines::asymmetric_coroutine<int>::pull_type source(
         [&](boost::coroutines::asymmetric_coroutine<int>::push_type& sink) {
@@ -52,7 +50,7 @@ NAN_METHOD(Fibo) {
                 int third = first + second;
                 first = second;
                 second = third;
-                sink(third);
+                sink( third);
             }
         });
 
@@ -71,13 +69,13 @@ NAN_METHOD(Fibo) {
     }
 
     // Return it to node engine
-    NanReturnValue(NanNew<String>(ss.str().c_str()));
+    info.GetReturnValue().Set(Nan::New<String>(ss.str().c_str()).ToLocalChecked());
 }
 
 void InitAll(Handle<Object> exports) {
   // Method that returns the generated Fibonacci sequence as a string:
-  exports->Set(NanNew<String>("fibo"),
-    NanNew<FunctionTemplate>(Fibo)->GetFunction());
+  exports->Set(Nan::New<String>("fibo").ToLocalChecked(),
+    Nan::New<FunctionTemplate>(Fibo)->GetFunction());
 }
 
 NODE_MODULE(addon, InitAll)
@@ -159,11 +157,11 @@ Notable changes that you can see compared to the [first tutorial](https://github
 
 # Finishing the package
 
-It's time to tell npm that your module is using CMake.js. Because CMake.js is not bundled with npm (yet?), you have to specify an install script that recompiles your module during install. And while your're here don't forget to add a test command. Soo add the following key to `package.json`:
+It's time to tell npm that your module is using CMake.js. Because CMake.js is not bundled with npm (yet?), you have to specify an install script that compiles your module during install. And while your're here don't forget to add a test command. Soo add the following key to `package.json`:
 
 ```json
 "scripts": {
-    "install": "cmake-js rebuild",
+    "install": "cmake-js compile",
     "test": "mocha tests"
 }
 ```
