@@ -97,7 +97,7 @@ and goes to `build/Debug` directory when compiling a debug build (with `--debug`
 
 ## Finishing package.json
 
-The last thing that you have to set up is that `cmake-js rebuild` command have to be invoked once your module gets installed,
+The last thing that you have to set up is that `cmake-js compile` command have to be invoked once your module gets installed,
 into the consumer application or module `node_modules` folder.
 It is doable by configuring an install script in the `package.json` file.
 
@@ -111,7 +111,7 @@ It is doable by configuring an install script in the `package.json` file.
     "nan": "^1.7.0"
   },
   "scripts": {
-    "install": "cmake-js rebuild"
+    "install": "cmake-js compile"
   }
 }
 ```
