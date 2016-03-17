@@ -154,7 +154,7 @@ Notable changes that you can see compared to the [first tutorial](https://github
 
 # Finishing the package
 
-It's time to tell npm that your module is using CMake.js. Because CMake.js is not bundled with npm (yet?), you have to specify an install script that compiles your module during install. And while your're here don't forget to add a test command. Soo add the following key to `package.json`:
+It's time to tell npm that your module is using CMake.js. Because CMake.js is not bundled with npm (yet?), you have to specify an install script that compiles your module during install. And while you're here don't forget to add a test command. So add the following key to `package.json`:
 
 ```json
 "scripts": {
@@ -225,4 +225,4 @@ git clone https://github.com/unbornchikken/cmake-js-tut-04-boost-module
 
 # Summary
 
-I have shown you that there is nothing is easier than use Boost in your native modules. It of course will increase compile time of your module, but for Boosts parts, that happens only once. This means if you use Boost, you don't have to develop and bundle in-house utility code in all of your modules that increase requred effort and compile time for each install. Just use that is already there and already an industry standard.
+I have shown you that there is nothing is easier than use Boost in your native modules. It of course will increase compile time of your module, but for Boosts parts, that happens only once. This means if you use Boost, you don't have to develop and bundle in-house utility code in all of your modules that increase required effort and compile time for each install. Just use that is already there and already an industry standard.
