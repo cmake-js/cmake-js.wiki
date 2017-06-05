@@ -10,7 +10,7 @@ Ok, let's rock! We take the [native module called 'cmake-js-tut-01-module'](http
 
 # The package.json
 
-Create a directory for your application. Add a `packaqge.json` file with the follwoing content:
+Create a directory for your application. Add a `package.json` file with the follwoing content:
 
 ```json
 {
