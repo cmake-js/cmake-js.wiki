@@ -1,1 +1,1 @@
-CMake.jsc
+CMake.js
